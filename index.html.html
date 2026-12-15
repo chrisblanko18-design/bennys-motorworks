@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benny's Motorworks</title>
+<style>
+:root{
+  --bg:#070a0f; --card:#121a28; --card2:#0e1521;
+  --line:#1f2e44; --ink:#eaf2ff; --muted:#7f93b0;
+  --blue:#13a3ff; --blue-d:#0a6fc2; --blue-glow:rgba(19,163,255,.55);
+  --si:#19c37d; --si-d:#0e7d50; --no:#e23b3b; --no-d:#8f241f;
+  --gold:#f5b70a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);padding:0 0 180px;
+  font:16px/1.4 "Arial Narrow",Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 500px at 50% -120px,rgba(19,163,255,.22),transparent 60%),
+    linear-gradient(180deg,#0a111c 0%,#070a0f 100%);
+  background-attachment:fixed}
+.wrap{max-width:640px;margin:0 auto}
+
+header{padding:22px 16px 18px;text-align:center;position:relative;
+  border-bottom:3px solid var(--blue);
+  background:linear-gradient(180deg,rgba(19,163,255,.12),transparent);
+  box-shadow:0 10px 30px -18px var(--blue-glow)}
+.kicker{font-size:.72rem;letter-spacing:4px;color:var(--blue);font-weight:700;
+  text-transform:uppercase;margin-bottom:4px}
+h1{margin:0;line-height:.9;font-style:italic;text-transform:uppercase;
+  font-weight:900;letter-spacing:1px;font-family:"Arial Black",Impact,sans-serif}
+h1 .big{display:block;font-size:2.9rem;
+  background:linear-gradient(180deg,#ffffff 0%,#cfe0f2 38%,#7f93b0 52%,#e8f1ff 70%,#9fb3cc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.5px #35506f;
+  filter:drop-shadow(0 2px 0 #0a1320) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+h1 .sub{display:block;font-size:1.5rem;letter-spacing:3px;color:var(--ink);
+  -webkit-text-stroke:.5px var(--blue-d);text-shadow:0 0 14px var(--blue-glow);margin-top:2px}
+.tagline{margin-top:8px;font-size:.8rem;letter-spacing:2px;color:var(--muted);
+  text-transform:uppercase;font-weight:700}
+.tagline b{color:var(--blue)}
+
+main{padding:16px 12px}
+
+/* Servicio completo */
+.full{background:linear-gradient(135deg,rgba(245,183,10,.14),rgba(19,163,255,.08));
+  border:1.5px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:14px;
+  display:flex;align-items:center;gap:12px}
+.full .t{flex:1}
+.full .t .l{font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.1rem;letter-spacing:.5px}
+.full .t .p{color:var(--gold);font-weight:900;font-size:1.05rem;margin-top:2px}
+.full .sw{width:66px;height:38px;border-radius:99px;background:#16202f;border:1px solid var(--line);
+  position:relative;cursor:pointer;flex:0 0 auto;transition:.15s}
+.full .sw::after{content:"";position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;
+  background:var(--muted);transition:.15s}
+.full.on{box-shadow:0 0 24px -8px var(--gold)}
+.full.on .sw{background:linear-gradient(90deg,var(--si-d),var(--si));border-color:var(--si)}
+.full.on .sw::after{left:33px;background:#042313}
+
+.tools{display:flex;gap:9px;margin-bottom:14px}
+.tools button{flex:1;background:linear-gradient(180deg,var(--card),var(--card2));
+  color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;
+  font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;cursor:pointer}
+.tools button:active{border-color:var(--blue)}
+
+#list.locked{opacity:.4;pointer-events:none;filter:grayscale(.5)}
+.lockmsg{display:none;text-align:center;color:var(--gold);font-weight:700;font-style:italic;
+  font-size:.85rem;margin:-4px 0 12px;letter-spacing:.5px}
+#list.locked ~ .lockmsg{display:block}
+
+.row{position:relative;background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:12px;padding:13px 14px;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;overflow:hidden}
+.row.active{border-left-color:var(--si);box-shadow:0 0 0 1px rgba(25,195,125,.25) inset}
+.row.custom{border-left-color:var(--blue-d);border-left-style:dashed}
+.row .info{flex:1;min-width:0}
+.row .q{font-weight:800;font-size:1.08rem;font-style:italic;letter-spacing:.3px;text-transform:uppercase;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .price{color:var(--blue);font-size:.95rem;font-weight:800;margin-top:2px}
+.toggle{display:flex;border-radius:11px;overflow:hidden;border:1px solid var(--line);flex:0 0 auto}
+.toggle button{border:0;padding:12px 0;width:54px;font-size:.95rem;font-weight:900;
+  font-style:italic;background:#16202f;color:var(--muted);cursor:pointer;transition:.12s;text-transform:uppercase}
+.toggle button.on.si{background:linear-gradient(180deg,var(--si),var(--si-d));color:#042313;box-shadow:0 0 16px -4px var(--si)}
+.toggle button.on.no{background:linear-gradient(180deg,var(--no),var(--no-d));color:#2b0606;box-shadow:0 0 16px -4px var(--no)}
+.row .del{flex:0 0 auto;width:34px;height:40px;border:1px solid var(--line);border-radius:10px;
+  background:#16202f;color:var(--no);font-weight:900;font-size:1.1rem;cursor:pointer;line-height:1}
+
+.add{background:linear-gradient(180deg,#0f1826,#0b121d);border:1px dashed var(--blue-d);
+  border-radius:12px;padding:12px;margin-top:4px}
+.add .ttl{font-size:.72rem;letter-spacing:2px;color:var(--blue);font-weight:800;text-transform:uppercase;margin-bottom:9px}
+.add .grid{display:flex;gap:8px}
+.add input{background:#0a1018;border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);padding:12px;font-size:1rem;font-weight:600;min-width:0}
+.add input#svcName{flex:1}
+.add input#svcPrice{width:92px}
+.add input::placeholder{color:#55657e}
+.add input:focus{outline:none;border-color:var(--blue)}
+.add .addbtn{margin-top:8px;width:100%;background:linear-gradient(180deg,var(--blue),var(--blue-d));
+  color:#031421;border:0;border-radius:10px;padding:13px;font-weight:900;font-style:italic;
+  text-transform:uppercase;letter-spacing:1px;font-size:.95rem;cursor:pointer;box-shadow:0 0 20px -6px var(--blue-glow)}
+
+/* Descuento */
+.disc{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:12px;padding:12px;margin-top:12px}
+.disc .ttl{font-size:.72rem;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase;margin-bottom:9px}
+.disc .chips{display:flex;gap:7px}
+.disc .chips button{flex:1;background:#16202f;border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:11px 0;font-weight:800;font-style:italic;cursor:pointer;font-size:.9rem}
+.disc .chips button.on{background:linear-gradient(180deg,var(--gold),#c79205);color:#2a1e00;border-color:var(--gold)}
+.disc .custom-d{display:flex;gap:8px;margin-top:8px;align-items:center}
+.disc .custom-d label{color:var(--muted);font-size:.85rem;font-weight:700}
+.disc input{flex:1;background:#0a1018;border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);padding:11px;font-size:1rem;font-weight:700;width:100%}
+.disc input:focus{outline:none;border-color:var(--gold)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;
+  background:linear-gradient(180deg,#0b1220,#05080d);
+  border-top:3px solid var(--blue);box-shadow:0 -12px 34px -18px var(--blue-glow);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .inner{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .lbl{color:var(--blue);font-size:.72rem;text-transform:uppercase;letter-spacing:3px;font-weight:800}
+.bar .sub{color:var(--muted);font-size:.8rem;margin-top:2px}
+.bar .sub s{color:#5b6b82}
+.bar .sub .dd{color:var(--gold);font-weight:700}
+.bar .total{font-size:2.5rem;font-weight:900;font-style:italic;line-height:1;margin-top:1px;
+  background:linear-gradient(180deg,#eaf6ff,#9cd0ff 55%,#13a3ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px var(--blue-glow)}
+.bar .clear{background:#16202f;color:var(--ink);border:1px solid var(--line);
+  border-radius:12px;padding:13px 16px;font-weight:800;font-style:italic;
+  text-transform:uppercase;letter-spacing:1px;font-size:.85rem;cursor:pointer}
+.bar .clear:active{border-color:var(--no)}
+
+footer{text-align:center;padding:4px 16px 10px;color:var(--muted)}
+footer .loc{font-style:italic;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:1.1rem;color:var(--ink)}
+footer .loc b{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Mecánica · Tuning · Estética · Rendimiento</div>
+    <h1><span class="big">Benny's</span><span class="sub">Motorworks</span></h1>
+    <div class="tagline">Cotizador de <b>Mantenimiento</b></div>
+  </header>
+
+  <main>
+    <div class="full" id="fullCard" onclick="toggleFull()">
+      <div class="t">
+        <div class="l">🔧 Servicio completo</div>
+        <div class="p">Precio fijo: $350</div>
+      </div>
+      <div class="sw"></div>
+    </div>
+
+    <div class="tools">
+      <button onclick="setAll(true)">Todo Sí</button>
+      <button onclick="setAll(false)">Todo No</button>
+    </div>
+    <div id="list"></div>
+    <div class="lockmsg">✔ Incluido en el servicio completo ($350)</div>
+
+    <div class="add">
+      <div class="ttl">➕ Agregar otro servicio</div>
+      <div class="grid">
+        <input id="svcName" type="text" placeholder="Servicio (ej. Turbo)" maxlength="22">
+        <input id="svcPrice" type="number" inputmode="numeric" placeholder="$" min="0">
+      </div>
+      <button class="addbtn" onclick="addServicio()">Agregar al cálculo</button>
+    </div>
+
+    <div class="disc">
+      <div class="ttl">🏷️ Descuento</div>
+      <div class="chips" id="discChips">
+        <button data-d="0" class="on">0%</button>
+        <button data-d="10">10%</button>
+        <button data-d="20">20%</button>
+        <button data-d="50">50%</button>
+      </div>
+      <div class="custom-d">
+        <label>Otro %:</label>
+        <input id="discInput" type="number" inputmode="numeric" placeholder="0" min="0" max="100">
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="loc">📍 Ubicación: <b>LATIHOS</b></div>
+  </footer>
+</div>
+
+<div class="bar">
+  <div class="inner">
+    <div>
+      <div class="lbl">Total a cobrar</div>
+      <div class="sub" id="sub"></div>
+      <div class="total" id="total">$0</div>
+    </div>
+    <button class="clear" onclick="limpiar()">Limpiar</button>
+  </div>
+</div>
+
+<script>
+// Precio normal de cada material. POR PARTES se cobra +50%.
+const ORIG = [
+  {n:"Aceite",     o:10},
+  {n:"Bujía",      o:40},
+  {n:"Filtro",     o:10},
+  {n:"Llantas",    o:15},
+  {n:"Limpia",     o:15},
+  {n:"Suspensión", o:10},
+  {n:"Embrague",   o:10},
+  {n:"Frenos",     o:40},
+];
+// à la carte = precio normal x 2.5 (+150%), redondeado.
+// Asi, llevar todo por partes ($376) sale mas caro que el completo ($350).
+const BASE = ORIG.map(x => ({ n:x.n, p: Math.round(x.o*2.5) }));
+const FULL_PRICE = 350;
+
+let extra = [];
+try { extra = JSON.parse(localStorage.getItem('bennys_extra')||'[]'); } catch(e){}
+function guardar(){ try { localStorage.setItem('bennys_extra', JSON.stringify(extra)); } catch(e){} }
+
+let piezas = [], estado = [], full = false, desc = 0;
+const list = document.getElementById('list');
+
+function construir(){
+  piezas = [...BASE, ...extra.map(x=>({...x, custom:true}))];
+  const prev = estado;
+  estado = piezas.map((_,i)=> prev[i] !== undefined ? prev[i] : false);
+  render();
+}
+function render(){
+  list.innerHTML = '';
+  piezas.forEach((x,i)=>{
+    const row = document.createElement('div');
+    row.className = 'row' + (x.custom?' custom':'') + (estado[i]?' active':'');
+    row.dataset.row = i;
+    row.innerHTML = `
+      <div class="info">
+        <div class="q">¿Lleva ${x.n}?</div>
+        <div class="price">$${x.p}</div>
+      </div>
+      <div class="toggle">
+        <button class="si ${estado[i]?'on':''}" data-i="${i}" data-v="1">Sí</button>
+        <button class="no ${estado[i]?'':'on'}" data-i="${i}" data-v="0">No</button>
+      </div>
+      ${x.custom?`<button class="del" data-del="${i}" title="Quitar">✕</button>`:''}`;
+    list.appendChild(row);
+  });
+  list.classList.toggle('locked', full);
+  calc();
+}
+list.addEventListener('click', e=>{
+  const del = e.target.closest('[data-del]');
+  if(del){ const i=+del.dataset.del; extra.splice(i-BASE.length,1); estado.splice(i,1); guardar(); construir(); return; }
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  estado[+b.dataset.i] = b.dataset.v==='1'; render();
+});
+
+function toggleFull(){ full=!full; document.getElementById('fullCard').classList.toggle('on',full); render(); }
+
+function addServicio(){
+  const name=document.getElementById('svcName'), price=document.getElementById('svcPrice');
+  const n=name.value.trim(), p=parseInt(price.value,10);
+  if(!n){ name.focus(); return; }
+  if(isNaN(p)||p<0){ price.focus(); return; }
+  extra.push({n,p}); estado.push(true); guardar();
+  name.value=''; price.value=''; name.focus(); construir();
+}
+function setAll(v){ if(full) return; estado=piezas.map(()=>v); render(); }
+function limpiar(){ full=false; document.getElementById('fullCard').classList.remove('on');
+  estado=piezas.map(()=>false); setDesc(0,true); render(); }
+
+// descuento
+document.getElementById('discChips').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  setDesc(+b.dataset.d); document.getElementById('discInput').value='';
+});
+document.getElementById('discInput').addEventListener('input', e=>{
+  let v=parseInt(e.target.value,10); if(isNaN(v)) v=0; v=Math.max(0,Math.min(100,v));
+  setDesc(v,false,true);
+});
+function setDesc(v, resetInput, fromInput){
+  desc=v;
+  document.querySelectorAll('#discChips button').forEach(b=>b.classList.toggle('on', +b.dataset.d===v && !fromInput));
+  if(resetInput) document.getElementById('discInput').value='';
+  calc();
+}
+
+function calc(){
+  let base = full ? FULL_PRICE : 0;
+  if(!full) piezas.forEach((x,i)=>{ if(estado[i]) base+=x.p; });
+  else piezas.forEach((x,i)=>{ if(x.custom && estado[i]) base+=x.p; }); // extras se suman aparte del completo
+  const subtotal = base;
+  const totalFinal = Math.round(subtotal*(1-desc/100));
+  document.getElementById('total').textContent = '$'+totalFinal;
+  const sub=document.getElementById('sub');
+  if(desc>0 && subtotal>0){
+    sub.innerHTML = `<s>$${subtotal}</s> &nbsp;<span class="dd">−${desc}%</span>`;
+  } else { sub.textContent=''; }
+}
+construir();
+</script>
+</body>
+</html>
